@@ -94,8 +94,8 @@
   const QS = new URLSearchParams(location.search);
   const MAP_ON = QS.get('map') === '1';   // 默认关闭地图，中间留黑；?map=1 可恢复
   document.body.classList.toggle('map-on', MAP_ON);
-  const AMAP_KEY = QS.get('key') || '7e9f375c10879988cb30ba64e5bba013';
-  const AMAP_SEC = QS.get('sec') || '8b8868c656ef49cd30419695ef21cea0';
+  const AMAP_KEY = QS.get('key') || '';   // 高德 JS API key 自备（?key= 传入），仓库不含密钥
+  const AMAP_SEC = QS.get('sec') || '';   // 安全密钥自备（?sec= 传入）
   const AMAP_STYLE = QS.get('style') || 'amap://styles/3debefdf1b496159bccef2f2a1dc77a8';
   const MAP_FX = QS.get('fx') || 'invert(1) saturate(0) brightness(11) contrast(2.1)';
   document.documentElement.style.setProperty('--mapfx', MAP_FX);
@@ -116,7 +116,7 @@
   const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
   const spanFor = sp => 500 + 2500 * clamp((sp||0)/120, 0, 1);   // 500m → 3km
 
-  const LAT0 = 31.5896, LON0 = 120.3607;
+  const LAT0 = 31.2304, LON0 = 121.4737;   // 地图初始中心（示例坐标，按自己位置替换）
   const MPD_LAT = 111320, MPD_LON = 111320 * Math.cos(LAT0*Math.PI/180);
   const carLon = () => (state.gps ? state.gps.lon : LON0 + car.x/MPD_LON);
   const carLat = () => (state.gps ? state.gps.lat : LAT0 + car.z/MPD_LAT);

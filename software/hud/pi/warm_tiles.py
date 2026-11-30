@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """预热离线瓦片：围绕中心点在高德瓦片坐标里抓一圈，走本机 tile_server 落盘缓存。
 用法: python3 pi/warm_tiles.py [lat] [lon] [radius_km] [zmin] [zmax]
-默认：无锡锡山区，3km，z13-16
+默认：示例中心点，3km，z13-16
 """
 import math, sys, urllib.request
 
-LAT = float(sys.argv[1]) if len(sys.argv) > 1 else 31.5896
-LON = float(sys.argv[2]) if len(sys.argv) > 2 else 120.3607
+LAT = float(sys.argv[1]) if len(sys.argv) > 1 else 31.2304
+LON = float(sys.argv[2]) if len(sys.argv) > 2 else 121.4737
 RADIUS_KM = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0
 ZMIN = int(sys.argv[4]) if len(sys.argv) > 4 else 13
 ZMAX = int(sys.argv[5]) if len(sys.argv) > 5 else 16

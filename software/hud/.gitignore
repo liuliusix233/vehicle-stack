@@ -1,0 +1,6 @@
+state.json
+tiles/
+tilecache/
+__pycache__/
+*.pyc
+diyhud.tar.gz
