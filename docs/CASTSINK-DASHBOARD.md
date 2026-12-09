@@ -428,7 +428,7 @@ POST https://<HA_HOST>:8443/api/template
 Authorization: Bearer <HA_TOKEN>
 Content-Type: application/json
 
-{"template":"{{ states('sensor.vehicle_battery_total') }}|{{ states('sensor.cadillac_battery') }}|..."}
+{"template":"{{ states('sensor.<PACK_TOTAL>') }}|{{ states('sensor.<POWER_STATION_A>') }}|..."}
 ```
 
 一次取 13 个值，避免拉整包 `/api/states`（600KB）和 10 次串行请求：
@@ -437,7 +437,7 @@ Content-Type: application/json
 pack|b2000|b1000|inW|outW|acW|acOn|co2|cabinT|loadW|altitude|gpsStatus|miniOutW
 ```
 
-- `acOn` 是 `input_boolean.pelite_ac` 的 `on/off`。
+- `acOn` 是 `input_boolean.<AC_SWITCH>` 的 `on/off`。
 - 数据新鲜窗口 15 秒；失败退避 2s → 5s → 10s，成功立即回 1s。
 - `HaTrust` 只放开证书链校验，主机名校验仍由 `HttpsURLConnection` 默认完成；不要把它改成「信任所有证书」。
 - **Token 不入库**：生产 Token 从本地 secrets / 构建常量注入；仓库只保留占位符。本文档不提供 Token。
@@ -447,7 +447,7 @@ pack|b2000|b1000|inW|outW|acW|acOn|co2|cabinT|loadW|altitude|gpsStatus|miniOutW
 `ClusterDataFeed` 通过 FTP 读：
 
 ```
-root@192.168.118.2:21
+root@<QNX_IP>:21
 /var/paper/ct5-theme-controller-v1/modules/dashboard20261102v52/runtime/status.json
 ```
 
@@ -485,7 +485,7 @@ transact: 4（取子 binder）→ 3（注册 light 回调）
 - `LocationManager.GPS_PROVIDER`，2 秒更新；回调放专用 `HandlerThread`，不在主线程。
 - 冷启动先吃 `getLastKnownLocation`。
 - 每 10 秒把坐标 + 坐标年龄 `pushGeo(lat, lon, ageMs)` 推给 Pi；Pi 用 open-elevation 查海拔。
-- 海拔优先级：车机 GNSS > Pi `alt` > HA `sensor.hud_gps_altitude`（必须验 `gpsStatus` 含 fix，否则 -1 会抢占）。
+- 海拔优先级：车机 GNSS > Pi `alt` > HA `sensor.<HUD_GPS_ALTITUDE>`（必须验 `gpsStatus` 含 fix，否则 -1 会抢占）。
 - 坡度：4 秒窗口内「高度差 / 里程差」×100，限幅 ±30%；GNSS 直算 LPF 0.4，API 海拔 LPF 0.25，且要求行驶 ≥20m（API ≥150m）。
 
 ### 4.9 48V 轻混
@@ -773,4 +773,4 @@ cd software/castsink
 - 个人保养里程/发动机小时种子值；
 - 真实公网域名、固定公网 IP。
 
-示例中的 `<HA_HOST>`、`<HA_TOKEN>`、`<PI_LAN_IP>`、`<PI_TS_IP>` 都要替换成读者自己的环境。生产 Token 应放在本地 secrets 或构建注入，不要提交到仓库。
+示例中的 `<HA_HOST>`、`<HA_TOKEN>`、`<PI_LAN_IP>`、`<PI_TS_IP>`、`<QNX_IP>` 以及 `sensor.<...>` / `input_boolean.<...>` 都要替换成读者自己的环境。生产 Token 应放在本地 secrets 或构建注入，不要提交到仓库。
