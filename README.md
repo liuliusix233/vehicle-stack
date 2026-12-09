@@ -48,8 +48,9 @@
 
 | 能力 | 实现 | 目录 |
 | --- | --- | --- |
-| 远程执行 shell / 读文件 / 装 APK（替代 adb） | ShellBridge（TCP 7801 行协议） | [`software/shellbridge`](software/shellbridge) |
-| 手机/电脑画面投到车机 | CastSink（MediaProjection 接收端） | [`software/castsink`](software/castsink) |
+| 远程执行 shell / 读文件 / 装 APK（替代 adb） | ShellBridge（TCP 7801 行协议；CastSink 合并版 ShellService 为 8888） | [`software/shellbridge`](software/shellbridge) |
+| 手机/电脑画面投到车机 | CastSink（早期 M1 投屏接收端） | [`software/castsink`](software/castsink) |
+| **仪表盘 UI / 多源数据服务** | **display 2 本地自绘：5 种表盘 + VHAL/Pi OBD/HA/热成像 + 自动拉起** | **[`docs/CASTSINK-DASHBOARD.md`](docs/CASTSINK-DASHBOARD.md)** |
 | 车速/挡位/油量/续航（免 OBD） | VHAL 直读（22 属性实测） | [`software/headunit-vhal`](software/headunit-vhal) |
 | 仪表盘 / 导航箭头 / 车速 | DIY HUD（PIL 直写 framebuffer） | [`software/hud`](software/hud) |
 | 户外电源监控 | Power Monitor（BLE 本地，无云端） | [`software/power`](software/power) |
@@ -122,6 +123,7 @@ vehicle-stack/
 │   ├── HUD-MAP-RENDERING.md # 地图渲染选型
 │   ├── CARBRIDGE.md       # 车机双 App 合并与运维
 │   ├── CASTSINK-TUTORIAL.md # 投屏接收端原理拆解
+│   ├── CASTSINK-DASHBOARD.md # ★ 仪表盘 UI 显示逻辑与数据服务链路（v215）
 │   ├── CLUSTER-ENV.md     # 车机环境档案（系统/屏幕/fingerprint）
 │   ├── CLUSTER-CHANGELOG.md # 仪表投屏迭代日志（v1–v9）
 │   └── RELEASE.md

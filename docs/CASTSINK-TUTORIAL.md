@@ -158,6 +158,8 @@ am start --display <id> -n <包名>/<Activity>
 
 核心就一句话：**车机就是一台 Android 设备，只要你能进数据、能解码、能找到那块 Display，剩下的都是工程问题。**
 
+> 生产版仪表盘（display 2 本地自绘、5 种表盘、VHAL/Pi OBD/HA/热成像、自动拉起）的完整实现说明见 [CASTSINK-DASHBOARD.md](CASTSINK-DASHBOARD.md)。
+
 ---
 
 ## 免责

@@ -1,5 +1,8 @@
 # 车机仪表盘投屏 — 更新日志
 
+> 当前 v215 仪表盘实现（display 2 自绘 / 5 种表盘 / 多源数据 / 自动拉起）见 [CASTSINK-DASHBOARD.md](CASTSINK-DASHBOARD.md)。
+> 本文件保留 v1–v14 的历史迭代与失败记录。
+
 > 项目：CastSink（车机）+ HudDashboard 广播/推流（HUD）
 > 日期：2026-10-20
 

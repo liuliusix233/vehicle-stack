@@ -28,6 +28,7 @@
 | 10 | `docs/CASTSINK-TUTORIAL.md` | 投屏接收端原理（适合入门） |
 | 11 | `docs/CLUSTER-ENV.md` | 车机环境档案：display 2、分辨率、density、fingerprint |
 | 12 | `docs/CLUSTER-CHANGELOG.md` | 仪表投屏 v1–v9 迭代与失败记录 |
+| 13 | `docs/CASTSINK-DASHBOARD.md` | **当前 v215 仪表盘 UI：落屏、绘制、数据源、自动拉起、控制命令与验收** |
 | 5 | 具体模块源码 | 见下表 |
 
 ## 模块：能直接搬 vs 要重写
@@ -35,7 +36,7 @@
 | 模块 | 复用价值 | 你要改什么 |
 | --- | --- | --- |
 | `software/shellbridge` | ★★★ 最高 | 端口、命令白名单、包名 |
-| `software/castsink` | ★★ | 包名、UI、权限声明 |
+| `software/castsink` + `docs/CASTSINK-DASHBOARD.md` | ★★★ | 包名、屏幕 ID、安全区、数据源都按自己车重标；v215 逻辑以文档为准 |
 | `software/hud` | ★★ | 屏幕分辨率、字体、版式 |
 | `software/power/pi-auto-ac` | ★★★ | 实体名、电压阈值（我们实测 13.2/13.0）；BLE 协议栈来自上游 0BSD 项目，见 `ATTRIBUTION.md` |
 | `docs/VHAL-22.md` | ★★★ | 必须重新枚举，ID 可能不同 |
