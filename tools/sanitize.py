@@ -23,7 +23,7 @@ TEXT_EXT = {'.java', '.kt', '.kts', '.gradle', '.xml', '.json', '.yml', '.yaml',
 RULES = [
     ('private_ipv4', 'HIGH', r'(?<![0-9.])(?:10[.][0-9]{1,3}|192[.]168|172[.](?:1[6-9]|2[0-9]|3[01]))[.][0-9]{1,3}[.][0-9]{1,3}(?![0-9.])', '<LAN_IP>'),
     ('tailscale_ip', 'HIGH', r'(?<![0-9.])100[.](?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])[.][0-9]{1,3}[.][0-9]{1,3}(?![0-9.])', '<TS_IP>'),
-    ('url_token',   'HIGH', r'https?://[^\s\x22\x27]*[?&](?:token|key|sig|access_token|auth)=[^\s\x22\x27&]*', '<URL_WITH_TOKEN>'),
+    ('url_token',   'HIGH', r'(?i)https?://[^\s\"\x27]*[?&](?:token|key|sig|access_token|auth)=(?!<|\$|\{)(?!(?:your|redacted|placeholder|example|changeme)[_-]?)(?!x{4})[^\s\"\x27&]+', '<URL_WITH_TOKEN>'),
     ('bearer',      'HIGH', r'(?i)bearer\s+[A-Za-z0-9._~+/=-]{20,}', 'Bearer <TOKEN>'),
     ('secret_json', 'HIGH', r'(?i)(\x22?[A-Za-z0-9_]*(?:token|secret|password|passwd|api_?key|appkey|access_key)\x22?\s*[:=]\s*)\x22([^\x22\n<]{8,})\x22', '\g<1>"<SECRET>"'),
     ('secret_bare', 'HIGH', r'\b(TOKEN|SECRET|API_KEY|PASSWORD|ACCESS_KEY)\s*=[\s]*([A-Za-z0-9_\-]{16,})', '\g<1> = <SECRET>'),
